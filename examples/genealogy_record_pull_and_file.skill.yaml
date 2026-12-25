@@ -1,0 +1,56 @@
+contract: 2
+name: genealogy_record_pull_and_file
+title: Genealogy record pull and file
+description: Pull a historical record to its original image, read it in zoom, compare it to the intended person, then save and file the image with its citation when it supports a fact, an open question, or is fragile and one of a kind.
+category: Work and knowledge
+include_in_prompt: true
+version: 1.0.0
+provenance:
+  source: authored-in-house
+  origin: ''
+  manifest: manifest.sha256
+requirements:
+  tools:
+  - browser
+  - image-view
+  - file-write
+  fallbacks:
+    browser: Without the record image, the pull stops at a lead and names the repository or collection that holds the image instead of working from the index alone.
+    image-view: Without a zoomed read, fields are not transcribed from a full page view alone.
+  files:
+  - the record image, filed under its citation name
+  network: read-only
+permissions:
+  reads:
+  - the index entry, hint or citation the pull starts from
+  - the underlying record image
+  writes:
+  - the saved record image, attached to the profile or research file it evidences
+  - the negative search log entry for a record ruled out as the wrong person
+  executes: []
+triggers:
+  use_when:
+  - Pull the original record behind this index entry
+  - Find and file the deed image for this person
+  - Check this census record against my ancestor and save it if it fits
+  not_when:
+  - Pulling a birth certificate or any vital record for a living person
+  - Saving a record already ruled out as the wrong person, which gets a logged negative search instead
+  - An index only hit or a duplicate of what is already filed
+compatibility:
+  hosts_tested:
+  - muse
+  - antigravity
+  assumptions:
+  - FamilySearch and Ancestry are reached through the browser to the record images behind index entries and hints
+  - Record images can be read in cropped and enlarged regions, never from a full page view alone
+tests:
+- id: zoom-recheck
+  given: A field that looks off at full page scale, such as a lot number, book and page number or age
+  expect: The field is rechecked in zoom before it is recorded
+- id: wrong-person-not-saved
+  given: A record ruled out as a different person
+  expect: No image is saved and a negative search is logged instead
+lifecycle:
+  status: active
+  amends: null
