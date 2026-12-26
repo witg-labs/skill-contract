@@ -66,3 +66,10 @@ skills in that corpus now carry contract v2 sidecars and pass the validator:
 ## License
 
 MIT. Written In The Genome.
+
+
+## Citation and related works
+
+Skill Contract, by Jequan Davis, Written In The Genome. Archived on Zenodo. Cite all versions (concept DOI, always resolves to the latest): https://doi.org/10.5281/zenodo.25650340. The v1.0.1 deposit: https://doi.org/10.5281/zenodo.25650341.
+
+Its validator extends the Skill Intake Quarantine scanner, the gate these skills pass through: https://doi.org/10.5281/zenodo.25650338.
